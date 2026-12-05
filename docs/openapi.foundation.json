@@ -1,0 +1,86 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IEP — fundação",
+    "version": "0.1.0",
+    "description": "Somente rotas deste incremento. Demais rotas de API_CONTRACTS.md não estão implementadas."
+  },
+  "paths": {
+    "/api/v1/institution": {
+      "get": {
+        "summary": "Identificação pública do instituto",
+        "responses": {
+          "200": {
+            "description": "Dados institucionais públicos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "acronym",
+                        "legal_name",
+                        "cnpj",
+                        "cnpj_formatted",
+                        "website",
+                        "timezone",
+                        "hosting_provider",
+                        "email_provider"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "acronym": {
+                          "type": "string"
+                        },
+                        "legal_name": {
+                          "type": "string"
+                        },
+                        "cnpj": {
+                          "type": "string"
+                        },
+                        "cnpj_formatted": {
+                          "type": "string"
+                        },
+                        "website": {
+                          "type": "string"
+                        },
+                        "timezone": {
+                          "type": "string"
+                        },
+                        "hosting_provider": {
+                          "type": "string"
+                        },
+                        "email_provider": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/up": {
+      "get": {
+        "summary": "Liveness do processo; não verifica dependências",
+        "responses": {
+          "200": {
+            "description": "Processo disponível"
+          }
+        }
+      }
+    }
+  }
+}
